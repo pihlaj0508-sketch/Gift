@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --dark-pink: #ff80a0;
+            --text-color: #d63384;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'cursive', sans-serif;
+            background-color: #fff0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 175, 189, 0.3);
+            width: 90%;
+            max-width: 450px;
+            margin: 20px;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* GIF styling */
+        .gif-img {
+            max-width: 85%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+
+        .btn-yes { background-color: #4CAF50; color: white; }
+        .btn-no { background-color: #f44336; color: white; }
+        .btn-next { background-color: var(--dark-pink); color: white; width: 100%; }
+
+        button:hover { transform: scale(1.05); }
+
+        /* Letter Styling */
+        .letter-box {
+            background: #fffafa;
+            padding: 20px;
+            border: 2px dashed var(--dark-pink);
+            text-align: left;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes drive {
+            from { transform: translateX(-120%); }
+            to { transform: translateX(0); }
+        }
+
+        .van-container { animation: drive 1.2s forwards; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="screen1" class="screen active">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2bm96ZHFuOHZyeW94ZzR6NHR4ZzR6NHR4ZzR6NHR4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v4p0K8456fT6O0c2iB/giphy.gif" class="gif-img" alt="Cute Bear Asking">
+            <h3>I made something special for you, do you wanna see it?</h3>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="showScreen('screen3')">YES</button>
+                <button class="btn-no" onclick="showScreen('screen2')">NO</button>
+            </div>
+        </div>
+
+        <div id="screen2" class="screen">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2bm96ZHFuOHZyeW94ZzR6NHR4ZzR6NHR4ZzR6NHR4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/H3TfSj0u5mS6FwD1pU/giphy.gif" class="gif-img" alt="Angry Bear">
+            <h2>HMPH! HOW DARE YOU!!</h2>
+            <button class="btn-next" onclick="showScreen('screen1')">TRY AGAIN</button>
+        </div>
+
+        <div id="screen3" class="screen">
+            <div class="van-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2bm96ZHFuOHZyeW94ZzR6NHR4ZzR6NHR4ZzR6NHR4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/Lp71UqhxCvS6LNDxmB/giphy.gif" class="gif-img" alt="Special Delivery">
+                <h3>Special Delivery For You!</h3>
+            </div>
+            <button class="btn-next" onclick="showScreen('screen4')">OPEN IT</button>
+        </div>
+
+        <div id="screen4" class="screen">
+            <h3>Always and Forever</h3>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2bm96ZHFuOHZyeW94ZzR6NHR4ZzR6NHR4ZzR6NHR4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/26BRv0ThflsHCqDrG/giphy.gif" class="gif-img" alt="Hugging Bears">
+            <p>I'm grateful for every moment I spend with you...</p>
+            <button class="btn-next" onclick="showScreen('screen5')">CONTINUE...</button>
+        </div>
+
+        <div id="screen5" class="screen">
+            <h3>Everything I Love About You</h3>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2bm96ZHFuOHZyeW94ZzR6NHR4ZzR6NHR4ZzR6NHR4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/l41lTfhuX0Sj1R6xy/giphy.gif" class="gif-img" style="max-width: 150px;" alt="Love Hearts">
+            <ul style="text-align: left; font-size: 0.95rem; line-height: 1.6; display: inline-block;">
+                <li>Your beautiful smile ✨</li>
+                <li>How you care for me ❤️</li>
+                <li>Your kind heart 🌸</li>
+                <li>The way we walk through life together 👫</li>
+            </ul>
+            <br>
+            <button class="btn-next" onclick="showScreen('screen6')" style="margin-top: 20px;">READ MY LETTER</button>
+        </div>
+
+        <div id="screen6" class="screen">
+            <h3>The Sweet Letter</h3>
+             <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2bm96ZHFuOHZyeW94ZzR6NHR4ZzR6NHR4ZzR6NHR4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/Md4PgU2l7c0q4/giphy.gif" class="gif-img" style="max-width: 120px;" alt="Bear Writing">
+            <div class="letter-box">
+                Dear My Love,<br><br>
+                If I could love you for one more day, I would love you for one more day. 
+                I want to thank you for always carrying all of my worries. 
+                I only wish for you to be yourself.<br><br>
+                <b>With love, Forever Yours.</b>
+            </div>
+            <button class="btn-next" onclick="showScreen('screen7')" style="margin-top: 15px;">NEXT</button>
+        </div>
+
+        <div id="screen7" class="screen">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2bm96ZHFuOHZyeW94ZzR6NHR4ZzR6NHR4ZzR6NHR4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/c7pX8M61AOTL60tO6P/giphy.gif" class="gif-img" alt="Bear with Flowers">
+            <h2>Will you be my Date?</h2>
+            <p style="font-weight: bold; font-size: 1.2rem;">14.02.2026</p>
+            <div class="btn-container">
+                <button class="btn-yes" onclick="showScreen('screen9')">YES</button>
+                <button class="btn-no" onclick="showScreen('screen8')">NO</button>
+            </div>
+        </div>
+
+        <div id="screen8" class="screen">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueXN2bm96ZHFuOHZyeW94ZzR6NHR4ZzR6NHR4ZzR6NHR4ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/BEob50RKnRPhX1TVqe/giphy.gif" class="gif-img" alt="Crying Bear">
+            <h3>Why did you click no?! 🥺</h3>
+            <button class="btn-next" onclick="showScreen('screen7')">PLEASE CLICK YES</button>
+        </div>
+
+        <div id="screen9" class="screen">
+           <img src="your-photo.jpg" style="width: 250px; height: auto; border-radius: 15px;">            <h2>Yupppiee!! 🎉</h2>
+            <p>KNEW YOU WOULD SAY YES!</p>
+            <h1 style="color: #ff4d6d; font-size: 2.5rem; margin-top: 10px;">I LOVE YOU</h1>
+        </div>
+    </div>
+
+    <script>
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => screen.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
